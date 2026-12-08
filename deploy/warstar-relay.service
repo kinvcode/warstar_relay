@@ -1,0 +1,17 @@
+[Unit]
+Description=Warstar Party Sync Relay Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nobody
+Group=nogroup
+Environment=WARSTAR_RELAY_TOKEN=change_me_to_your_secret
+ExecStart=/usr/local/bin/warstar_relay --bind 0.0.0.0 --port 19780 --idle-timeout 25
+Restart=always
+RestartSec=3
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target
