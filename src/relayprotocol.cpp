@@ -7,6 +7,23 @@
 
 namespace RelayProtocol {
 
+bool isValidModuleName(const QString &module, bool allowWildcard)
+{
+    const QString m = module.trimmed().toLower();
+    if (allowWildcard && m == QLatin1String(kModuleAll))
+        return true;
+    return m == QLatin1String(kModuleCore)
+        || m == QLatin1String(kModuleQuest)
+        || m == QLatin1String(kModuleGrind)
+        || m == QLatin1String(kModuleDungeon)
+        || m == QLatin1String(kModuleRaid);
+}
+
+QString normalizeKey(const QString &raw)
+{
+    return raw.trimmed().toLower();
+}
+
 QByteArray encodeFrame(const QJsonObject &obj)
 {
     const QByteArray payload = QJsonDocument(obj).toJson(QJsonDocument::Compact);
